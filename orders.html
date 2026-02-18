@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Your Order History 🧾</h2>
+
+{% if orders %}
+    <table style="width: 100%; border-collapse: collapse; margin-top: 20px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+        <thead>
+            <tr style="background: #f1f3f5; text-align: left;">
+                <th style="padding: 15px;">Date</th>
+                <th style="padding: 15px;">Items</th>
+                <th style="padding: 15px;">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 15px;">{{ order.date_ordered.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td style="padding: 15px;">{{ order.product_names }}</td>
+                <td style="padding: 15px; font-weight: bold; color: #28a745;">${{ order.total_price }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>You haven't placed any orders yet. <a href="/">Start shopping!</a></p>
+{% endif %}
+{% endblock %}

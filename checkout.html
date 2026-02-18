@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Finalize Your Order 📦</h2>
+<div style="display: flex; gap: 40px;">
+    <div style="flex: 1;">
+        <form method="POST">
+            <label>Full Name:</label><br>
+            <input type="text" name="name" required><br><br>
+            
+            <label>Shipping Address:</label><br>
+            <textarea name="address" required></textarea><br><br>
+            
+            <button type="submit" style="background-color: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+                Complete Purchase
+            </button>
+        </form>
+    </div>
+
+    <div style="flex: 1; border-left: 1px solid #ccc; padding-left: 20px;">
+        <h3>Order Summary</h3>
+        {% for product in products %}
+            <p>{{ product.name }} - ${{ product.price }}</p>
+        {% endfor %}
+        <hr>
+        <h4>Total: ${{ total }}</h4>
+    </div>
+</div>
+{% endblock %}

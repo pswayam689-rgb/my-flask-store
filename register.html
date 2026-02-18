@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+<div style="max-width: 400px; margin: auto; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+    <h2>Create Account 👤</h2>
+    <form method="POST">
+        <label>Username:</label><br>
+        <input type="text" name="username" required style="width: 100%; padding: 8px; margin: 10px 0;"><br>
+        
+        <label>Email:</label><br>
+        <input type="email" name="email" required style="width: 100%; padding: 8px; margin: 10px 0;"><br>
+        
+        <label>Password:</label><br>
+        <input type="password" name="password" required style="width: 100%; padding: 8px; margin: 10px 0;"><br>
+        
+        <button type="submit" style="width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            Sign Up
+        </button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="display: flex; gap: 50px; margin-top: 30px; align-items: flex-start;">
+    
+    <div style="flex: 1;">
+        <img src="{{ product.image_url }}" alt="{{ product.name }}" 
+             style="width: 100%; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    </div>
+
+    <div style="flex: 1;">
+        <span style="color: #007bff; text-transform: uppercase; font-size: 0.8rem; font-weight: bold;">
+            {{ product.category }}
+        </span>
+        <h1 style="margin: 10px 0;">{{ product.name }}</h1>
+        <h2 style="color: #28a745;">${{ product.price }}</h2>
+        
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+        
+        <h3>Description</h3>
+        <p style="line-height: 1.6; color: #555;">{{ product.description }}</p>
+
+        <a href="{{ url_for('add_to_cart', product_id=product.id) }}">
+            <button style="background: #333; color: white; padding: 15px 30px; border: none; border-radius: 30px; font-size: 1.1rem; cursor: pointer; width: 100%; margin-top: 20px;">
+                Add to Cart 🛒
+            </button>
+        </a>
+        
+        <br><br>
+        <a href="/" style="color: #666; text-decoration: none;">← Back to Shopping</a>
+    </div>
+</div>
+{% endblock %}

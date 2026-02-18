@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <div class="product-detail">
+        <a href="/">⬅️ Back to Shop</a>
+        <h1>{{ product.name }}</h1>
+        <p class="price"><strong>Price:</strong> ${{ product.price }}</p>
+        
+        <div class="description">
+            <h3>About this item</h3>
+            <p>{{ product.description }}</p>
+        </div>
+
+        <a href="{{ url_for('add_to_cart', product_id=product.id) }}">
+    <button class="add-btn">Add to Cart</button>
+</a>
+    </div>
+{% endblock %}

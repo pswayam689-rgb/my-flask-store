@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <h1>Your Shopping Cart 🛒</h1>
+    
+    {% if products %}
+        <div class="cart-items">
+            {% for product in products %}
+    <div class="cart-item">
+        <span>{{ product.name }}</span> - <span>${{ product.price }}</span>
+        
+        <a href="{{ url_for('remove_from_cart', product_id=product.id) }}" 
+           style="color: red; margin-left: 10px; text-decoration: none;">
+            [Remove]
+        </a>
+    </div>
+{% endfor %}
+            <hr>
+            <h3>Total: ${{ total }}</h3>
+            <a href="{{ url_for('checkout') }}">
+    <button style="background-color: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+        Proceed to Checkout 💳
+    </button>
+</a>
+        </div>
+    {% else %}
+        <p>Your cart is empty. <a href="/">Go shopping!</a></p>
+    {% endif %}
+{% endblock %}

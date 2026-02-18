@@ -1,0 +1,63 @@
+{% if error %}
+    <p style="color: red; background: #ffdada; padding: 10px; border-radius: 5px;">
+        ⚠️ {{ error }}
+    </p>
+{% endif %}
+
+{% extends "layout.html" %}
+{% block content %}
+<div style="max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: var(--shadow);">
+    <h2 style="margin-top: 0;">Add New Product 📦</h2>
+    <form action="/admin" method="POST">
+        <label style="font-weight: 600;">Product Name</label>
+        <input type="text" name="name" required placeholder="e.g. Wireless Mouse">
+
+        <label style="font-weight: 600; display: block; margin-top: 15px;">Price ($)</label>
+        <input type="number" step="0.01" name="price" required placeholder="0.00">
+
+        <label style="font-weight: 600; display: block; margin-top: 15px;">Category</label>
+        <select name="category" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd; background: white;">
+            <option value="Electronics">Electronics</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Home">Home & Garden</option>
+            <option value="General">General</option>
+        </select>
+
+        <label style="font-weight: 600; display: block; margin-top: 15px;">Image URL</label>
+        <input type="text" name="image_url" placeholder="https://example.com/image.jpg">
+
+        <label style="font-weight: 600; display: block; margin-top: 15px;">Description</label>
+        <textarea name="description" required style="width: 100%; height: 100px; border-radius: 8px; border: 1px solid #ddd; padding: 10px;"></textarea>
+
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 20px; padding: 15px;">Add Product to Store</button>
+    </form>
+</div>
+{% endblock %}
+
+<hr>
+<h2>Current Inventory</h2>
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Action</th>
+    </tr>
+    {% for product in products %}
+    <tr>
+        <label>Category:</label><br>
+<select name="category">
+    <option value="Electronics">Electronics</option>
+    <option value="Clothing">Clothing</option>
+    <option value="Home">Home & Garden</option>
+    <option value="General">General</option>
+</select><br><br>
+        <td>{{ product.name }}</td>
+        <td>${{ product.price }}</td>
+        <td>
+            <a href="{{ url_for('delete_product', product_id=product.id) }}" 
+               style="color: red;" 
+               onclick="return confirm('Are you sure?')">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>

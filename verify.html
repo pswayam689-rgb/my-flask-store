@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block content %}
+<div style="max-width: 400px; margin: auto; padding: 30px; background: white; border-radius: 12px; box-shadow: var(--shadow); text-align: center;">
+    <h2>Verify Your Email ✉️</h2>
+    <p style="color: #666;">We sent a 6-digit code to your email address.</p>
+    
+    <form method="POST">
+        <input type="text" name="otp" placeholder="Enter 6-digit OTP" required 
+               style="letter-spacing: 10px; font-size: 1.5rem; text-align: center; margin: 20px 0;">
+        
+        <button type="submit" class="btn-primary" style="width: 100%;">Verify & Register</button>
+    </form>
+</div>
+{% endblock %}
